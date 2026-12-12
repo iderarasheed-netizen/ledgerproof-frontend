@@ -117,9 +117,7 @@ export default function LedgerProofPage() {
             Ledger<span className="text-emerald-400">Proof</span>
           </h1>
                 <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Ledger<span className="text-emerald-400">Proof</span>
-          </h1>
+          
           <p className="text-xs text-slate-400">
             Deterministic Kobo-Level Statement Reconciliation, Tamper Forensics &amp; Cash-Flow Audit Engine
           </p>
