@@ -118,9 +118,10 @@ export default function LedgerProofPage() {
           </h1>
                 <div>
           
-          <p className="text-xs text-slate-400">
-            Deterministic Kobo-Level Statement Reconciliation, Tamper Forensics &amp; Cash-Flow Audit Engine
+                   <p className="text-xs text-slate-400">
+            Deterministic Kobo-Level Statement Reconciliation, Document Tamper Forensics &amp; Cash-Flow Audit for Finance, Procurement &amp; Credit Teams
           </p>
+
         </div>
 
         </div>
