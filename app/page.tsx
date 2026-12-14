@@ -59,6 +59,7 @@ type AuditReport = {
 
 export default function LedgerProofPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [pdfPassword, setPdfPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [report, setReport] = useState<AuditReport | null>(null)
@@ -89,8 +90,12 @@ export default function LedgerProofPage() {
     setError(null)
 
     try {
-      const formData = new FormData()
-      formData.append('file', selectedFile)
+         const formData = new FormData()
+   formData.append('file', selectedFile)
+   if (pdfPassword.trim()) {
+     formData.append('password', pdfPassword.trim())
+   }
+
 
       const res = await fetch(`${apiUrl}/audit-pdf`, {
         method: 'POST',
@@ -165,6 +170,18 @@ export default function LedgerProofPage() {
               onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
               className="block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600/20 file:text-indigo-300 hover:file:bg-indigo-600/30 cursor-pointer"
             />
+         <div>
+           <label className="block text-[11px] text-slate-400 mb-1">
+             PDF Password <span className="text-slate-500">(Optional — e.g., Account No. or BVN)</span>
+           </label>
+           <input
+             type="password"
+             value={pdfPassword}
+             onChange={(e) => setPdfPassword(e.target.value)}
+             placeholder="Leave blank if unprotected"
+             className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
+           />
+         </div>
 
             <button
               type="submit"
