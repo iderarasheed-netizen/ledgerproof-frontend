@@ -160,7 +160,6 @@ export default function LedgerProofPage() {
             </div>
 
             <input
-              key={selectedFile ? selectedFile.name : 'empty'}
               type="file"
               accept=".pdf"
               onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
