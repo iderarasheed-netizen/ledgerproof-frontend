@@ -301,9 +301,9 @@ export default function LedgerProofPage() {
                 </div>
               </div>
 
-              {/* Tamper Discrepancy Alert Box */}
+                           {/* Tamper Discrepancy Alert Box */}
               {report.reconciliation.breaks.length > 0 && (
-                <div className="bg-rose-950/40 border border-rose-500/40 rounded-xl p-4 space-y-2">
+                <div className="bg-rose-950/40 border border-rose-500/40 rounded-xl p-4 space-y-2 max-h-64 overflow-y-auto">
                   <h3 className="text-xs font-bold text-rose-300 uppercase">
                     🚨 Mathematical Ledger Conservation Breaks ({report.reconciliation.breaks_detected})
                   </h3>
